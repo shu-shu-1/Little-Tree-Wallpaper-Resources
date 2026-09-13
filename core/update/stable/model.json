@@ -9,7 +9,7 @@
         "windows": {
             "x64": {
                 "download_url": "https://github.com/shu-shu-1/Little-Tree-Classifier/releases/download/v1.0.0/classifier-runtime-v1.0.0-windows-x64.zip",
-                "size_bytes": 0,
+                "size_bytes": 288345992,
                 "sha256": "91bff69f1911ae737714be6501050f390e16c7a4071f0ef26bd13d7449ec3217",
                 "format": "onnx",
                 "runtime": "onnxruntime"
