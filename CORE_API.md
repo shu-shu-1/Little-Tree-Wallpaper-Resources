@@ -18,7 +18,8 @@ core/
   update/
     channel.json                # 更新渠道列表（stable/beta/…）
     {channel}/
-      update.json               # 该渠道的最新版本信息
+      update.json               # 该渠道的最新核心版本信息
+      model.json                # 该渠道的图片分类模型发布信息（独立于核心版本）
 ```
 
 ---
@@ -31,6 +32,8 @@ core/
   - `https://wallpaper.api.zsxiaoshu.cn/core/update/channel.json`
 - 某渠道更新：
   - `https://wallpaper.api.zsxiaoshu.cn/core/update/{channel}/update.json`
+- 某渠道图片分类模型：
+  - `https://wallpaper.api.zsxiaoshu.cn/core/update/{channel}/model.json`
 - 公告语言索引：
   - `https://wallpaper.api.zsxiaoshu.cn/core/announcement/lang/index.json`
 - 某语言公告元数据：
@@ -131,7 +134,7 @@ core/
 | `release_note` | string(markdown) | ❌ | 更新日志文本 |
 | `release_notes_url` | string | ✅ | 更新日志链接（详细信息或版本发布新闻链接） |
 | `release_date` | ISO 8601 | ✅ | 发布时间 |
-| `platforms.{platform}.{arch}` | object | ✅ | 平台/架构构建信息 |
+| `platforms.{platform}.{arch}` | object | ✅ | 平台/架构构建信息（核心程序） |
 | `download_url` | string | ✅ | 下载地址（GitHub Release） |
 | `size_bytes` | integer | ✅ | 文件大小（字节） |
 | `sha256` | string | ✅ | 文件 SHA256（64 位十六进制） |
@@ -173,6 +176,85 @@ core/
 ```
 
 
+## 模型 API（图片分类模型）
+
+### 文件位置
+- 某渠道图片分类模型：`core/update/{channel}/model.json`
+
+> 说明：模型版本独立于核心版本，不与 `update.json` 联动；客户端可分别检查核心更新与模型更新。
+
+### 模型文件结构（`{channel}/model.json`）
+
+| 字段 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| `id` | string | ✅ | 模型唯一 ID（如 `image-classification`） |
+| `name` | string | ✅ | 模型显示名称 |
+| `version` | string | ✅ | 模型版本（SemVer，独立于核心版本号） |
+| `channel` | string | ✅ | 所属渠道（`stable` / `beta` / `alpha`） |
+| `release_note` | string(markdown) | ❌ | 更新日志文本 |
+| `release_notes_url` | string | ❌ | 更新日志/发布页链接 |
+| `release_date` | ISO 8601 | ❌ | 发布时间 |
+| `platforms.{platform}.{arch}` | object | ✅ | 平台/架构构建信息 |
+| `download_url` | string | ✅ | 模型文件下载地址 |
+| `size_bytes` | integer | ✅ | 文件大小（字节） |
+| `sha256` | string | ✅ | 文件 SHA256（64 位十六进制） |
+| `format` | string | ❌ | 模型格式（见下表） |
+| `runtime` | string | ❌ | 推理运行时/引擎（见下表） |
+| `runtime_version` | string | ❌ | 运行时版本要求（如 `>=1.17`） |
+| `variant` | string | ❌ | 同一平台/架构下的变体标识（如 `fp16`、`int8`、`quantized`） |
+| `minimum_supported_version` | string | ❌ | 低于此核心版本需强制更新后才可使用该模型 |
+| `force_update` | boolean | ❌ | 是否强制更新该模型（如存在严重缺陷） |
+| `update_supported_version` | string | ❌ | 低于此核心版本无法在应用内接收该模型更新 |
+
+#### 格式与运行时取值建议
+
+| `format` | 说明 | 常见 `runtime` |
+|----------|------|----------------|
+| `onnx` | ONNX 模型 | `onnxruntime` / `onnxruntime-gpu` |
+| `tflite` | TensorFlow Lite | `tensorflow-lite` |
+| `ncnn` | NCNN 模型 | `ncnn` |
+| `pt` | PyTorch TorchScript | `libtorch` |
+| `openvino` | OpenVINO IR | `openvino` |
+| `coreml` | Core ML 模型 | `coreml` |
+
+> 使用 `{"platform": "any", "arch": "any"}` 可表示跨平台通用的模型文件（例如与服务端共用同一模型包）。
+
+#### 模型示例
+```json
+{
+  "id": "image-classification",
+  "name": "图片分类模型",
+  "version": "1.0.0",
+  "channel": "stable",
+  "release_notes_url": "https://github.com/shu-shu-1/Little-Tree-Wallpaper-Next-Flet/releases/tag/model-v1.0.0",
+  "release_date": "2026-02-01T08:00:00Z",
+  "platforms": {
+    "windows": {
+      "x64": {
+        "download_url": "https://.../image-classification-1.0.0-windows-x64.zip",
+        "size_bytes": 33554432,
+        "sha256": "a1b2c3d4e5f6...（64位十六进制）",
+        "format": "onnx",
+        "runtime": "onnxruntime",
+        "runtime_version": ">=1.17"
+      }
+    },
+    "linux": {
+      "x64": {
+        "download_url": "https://.../image-classification-1.0.0-linux-x64.zip",
+        "size_bytes": 31457280,
+        "sha256": "0a1b2c3d4e5f...",
+        "format": "onnx",
+        "runtime": "onnxruntime",
+        "runtime_version": ">=1.17"
+      }
+    }
+  },
+  "minimum_supported_version": "1.0.0",
+  "force_update": false
+}
+```
+
 ---
 
 ## 常见问题
@@ -182,5 +264,9 @@ core/
   - A：应校验时间窗口与渠道归属；过期自动隐藏；`priority=high` 可用于重要提醒。
 - Q：`update_supported_version` 与 `minimum_supported_version` 有何区别？
   - A：前者低于该版本无法在应用内更新（需跳转下载）；后者低于该版本必须强制升级（可结合 `force_update=true`）。
+- Q：为什么模型版本不直接放在 `update.json` 里？
+  - A：模型与核心程序发布节奏不同且可独立更新；`model.json` 与 `update.json` 平级，客户端可在不改动核心更新逻辑的前提下单独检查、下载和切换模型。
+- Q：模型文件在各平台下如何声明格式与运行时？
+  - A：在 `platforms.{platform}.{arch}` 中填写 `format` 与 `runtime`（可选 `runtime_version`、`variant`）；同平台同架构存在多个文件时可分别发布为不同 `variant`。
 
 -
