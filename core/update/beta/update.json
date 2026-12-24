@@ -1,15 +1,15 @@
 {
-    "version": "2.0.0-beta2",
+    "version": "2.0.0-beta3",
     "channel": "beta",
-    "release_notes_url": "https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next/releases/tag/v2.0.0-beta.1",
-    "release_note": "## 2.0 测试版本 · 其二\n\n### 功能\n\n- 添加中国传统色工具\n\n- 支持隐藏部分左栏图标\n\n- 实现资源商店\n\n- 支持通过镜像下载更新\n\n- 支持更多界面的右键\n\n### 优化\n\n- 优化了设置界面 UI\n\n- 优化了更新界面 UI",
-    "release_date": "2026-08-22T09:02:16Z",
+    "release_notes_url": "https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next/releases/tag/v2.0.0-beta.3",
+    "release_note": "## 2.0 测试版本 · 其三\n\n### 新增\n\n- 新增全局壁纸设置对话框，支持全局、虚拟屏幕、独立显示器及多种填充方式\n- 新增 Windows 多显示器壁纸与按虚拟桌面保存、恢复壁纸方案\n- 新增 Little Tree AI 账户登录、额度与签到、模型同步和图片生成\n- 新增 Bing 壁纸地区切换与智能分类\n- 新增 360 图片、360 壁纸搜索来源与极简壁纸资源页\n- 新增公告系统、插件调试面板与扩展插件 API\n- 新增动态小组件 Liquid Glass 折射效果与重构后的可视化组件编辑器\n- 新增统一图片加载动效、失败回退与重试体验\n\n### 优化\n\n- 重构自动化简单模式编辑界面：触发器快捷预设、来源详细参数、任务备注与配置校验\n- Pixiv 排行榜资源页展示全部 13 种榜单，并接入 NSFW 开关控制 R18 榜单\n- 完善资源商店、插件管理、更新与设置界面\n- 同步更新文档、测试与打包配置",
+    "release_date": "2026-12-24T17:57:31Z",
     "platforms": {
         "windows": {
             "x64": {
-                "download_url": "https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next/releases/download/v2.0.0-beta.2/LittleTreeWallpaper-win-x64-Setup-2.0.0-beta2.exe",
-                "size_bytes": 28486479,
-                "sha256": "d892358fc91a744f9e485374815e6a60694c31ce3ca95b378b6e9315a4973eca"
+                "download_url": "https://github.com/Little-Tree-Studio/Little-Tree-Wallpaper-Next/releases/download/v2.0.0-beta.3/LittleTreeWallpaper-win-x64-Setup-2.0.0-beta3.exe",
+                "size_bytes": 29150240,
+                "sha256": "c1864dd7a7ca58ed522c332ccaf9abcdc18c251ea84ee66003dbf81a7ae8a4e7"
             }
         }
     },
